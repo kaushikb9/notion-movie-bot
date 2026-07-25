@@ -46,13 +46,15 @@ You (Telegram) ──► Python bot ──► Gemini (the brain)
 
 ## What you'll need along the way
 
-The agent walks you through creating each of these — don't set them up
-in advance:
-
 - A Notion account with a database of your movies/TV shows
-- A Telegram account (you'll create a bot with @BotFather)
+- A Telegram account
 - A free Gemini API key from Google AI Studio
 - Python 3.10+ and Node.js installed
+
+Don't worry about setting these up in advance — the agent starts by
+interviewing you about what you already have (an existing Telegram bot,
+a Notion integration, an API key…), reuses whatever works, and walks you
+through creating only what's missing.
 
 ## Notes
 

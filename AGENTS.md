@@ -30,6 +30,11 @@ pair programmer, not just a code generator:
 - Maintain PROGRESS.md in this folder: after each completed phase, note
   what was done and what's next, so a fresh session can pick up where we
   left off. On starting any session, read PROGRESS.md first.
+- Do NOT assume I'm starting from zero. I may already have some pieces set
+  up (for example, I already created a Telegram bot once). The interview
+  in Phase 0 exists to find out what I have — reuse what's already working
+  instead of making me recreate it, and skip or shorten phases the
+  interview shows are already done.
 
 ## Architecture — these decisions are fixed, do not change them
 
@@ -58,37 +63,71 @@ pair programmer, not just a code generator:
 
 ## Phases
 
-### Phase 0 — Environment check
-Verify Python 3.10+ and Node.js (needed for `npx`) are installed; help me
-install whatever is missing. Create the venv, the folder structure, `.env`
-(with placeholder values), and update PROGRESS.md.
+The phase list below is the default path. Phase 0's interview decides
+what actually needs doing — record the resulting plan in PROGRESS.md
+(including which phases are skipped and why), then follow it.
+
+### Phase 0 — Interview me, then set up the environment
+
+Before touching any code, interview me. Ask these one or two at a time in
+plain language, not as a giant form. Record every answer in PROGRESS.md.
+
+**What I want:**
+- What kinds of questions do I actually want to ask the bot? (favorites,
+  watch status, recommendations from my own list, counts, etc.) This
+  shapes the system prompt in Phase 4.
+- Is anyone else going to use this bot, or just me?
+
+**What I already have — verify each, don't take "yes" at face value:**
+- My Notion database: does it exist, what does it roughly contain, is it
+  one database or several (e.g. movies and TV shows separate)? Do I
+  already have a Notion integration created and connected to it, or not?
+- My Telegram bot: I may already have created one with @BotFather. If so,
+  ask me for its handle, check I can still access its token (via
+  @BotFather → /mybots → API Token), and verify the token works with a
+  quick `getMe` call before deciding to reuse it. Only create a new bot
+  if the old one is inaccessible or already used by something else.
+- A Gemini API key: do I already have one from Google AI Studio?
+- My machine: Python 3.10+ and Node.js (needed for `npx`) installed?
+
+Then: help me install anything missing, create the venv, folder
+structure, and `.env` with a placeholder for every key — filling in real
+values for the things I already have. Finally, write the tailored phase
+plan into PROGRESS.md: which phases run in full, which are shortened to a
+quick verification, and which are skipped.
 
 ### Phase 1 — Notion integration + MCP smoke test
-Walk me through creating a Notion internal integration, copying its token,
-and sharing my movies/TV database with it (the ••• menu → Connections step
-— people always miss this). Then write a tiny standalone script that
+If I don't have an integration yet: walk me through creating a Notion
+internal integration, copying its token, and sharing my movies/TV
+database with it (the ••• menu → Connections step — people always miss
+this). If I already have one, just verify it and make sure the database
+is shared with it. Either way, write a tiny standalone script that
 connects to the Notion MCP server, lists the available tools, and runs one
 search/query against my database, printing the raw results. Ask me to paste
 the output (minus secrets) so you can see my actual database structure and
 property names, and record them in PROGRESS.md for later phases.
 
 ### Phase 2 — Telegram echo bot
-Walk me through creating a bot with @BotFather and getting the token. Write
-a minimal bot that echoes my messages back, restricted to my user ID.
-Confirm it works from my phone before moving on.
+If Phase 0 confirmed a working existing bot, reuse its token and skip the
+@BotFather walkthrough. Otherwise walk me through creating a bot with
+@BotFather and getting the token. Either way, write a minimal bot that
+echoes my messages back, restricted to my user ID (help me find my user
+ID). Confirm it works from my phone before moving on.
 
 ### Phase 3 — Gemini smoke test
-Walk me through creating an API key in Google AI Studio (note: my Gemini
-subscription for the chat app does not include API access — the API has
-its own free tier, which is fine for this). Write a tiny script that sends
-one hardcoded question to Gemini and prints the reply.
+If I don't have an API key yet, walk me through creating one in Google AI
+Studio (note: my Gemini subscription for the chat app does not include
+API access — the API has its own free tier, which is fine for this).
+Write a tiny script that sends one hardcoded question to Gemini and
+prints the reply.
 
 ### Phase 4 — Wire it all together
 On each Telegram message: pass my question to Gemini with the Notion MCP
 tools attached and a clear system prompt (the bot is a personal media
 library assistant; it should answer only from my Notion data; it knows my
-database's property names from Phase 1). Reply in Telegram with the
-answer. Show me the system prompt you wrote and explain the choices in it.
+database's property names from Phase 1 and the kinds of questions I said
+I'd ask in Phase 0). Reply in Telegram with the answer. Show me the
+system prompt you wrote and explain the choices in it.
 
 ### Phase 5 — Polish
 Add /start and /help commands, graceful error handling (Notion or Gemini
